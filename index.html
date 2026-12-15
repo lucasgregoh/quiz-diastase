@@ -14,8 +14,21 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '449193154116638');
-fbq('init', '716606957310535');
+var QUIZ_BM = '';
+try {
+  var _bmq = new URLSearchParams(window.location.search);
+  if (_bmq.has('bm')) {
+    if (_bmq.get('bm') === '1') sessionStorage.setItem('quiz_bm', '1');
+    else sessionStorage.removeItem('quiz_bm');
+  }
+  if (sessionStorage.getItem('quiz_bm') === '1') QUIZ_BM = '1';
+} catch(e) {}
+if (QUIZ_BM === '1') {
+  fbq('init', '1160695265037280');
+} else {
+  fbq('init', '449193154116638');
+  fbq('init', '716606957310535');
+}
 fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none"
@@ -1415,6 +1428,7 @@ src="https://www.facebook.com/tr?id=449193154116638&ev=PageView&noscript=1"
         var v = src.get(k);
         if (v) params.set(k, v);
       });
+      if (typeof QUIZ_BM !== 'undefined' && QUIZ_BM === '1') params.set('bm', '1');
       var qs = params.toString();
       if (!qs) return url;
       return url + (url.indexOf('?') > -1 ? '&' : '?') + qs;
